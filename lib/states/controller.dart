@@ -1,24 +1,30 @@
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 import 'sticker_state.dart';
 
 typedef ShopView = Widget Function(Shop shop, ValueChanged<Edit> edit);
 
-class ShopController extends StatefulWidget {
+class MarketModel extends ChangeNotifier {
+  Shop _shop = const Shop.empty();
+  Shop get shop => _shop;
+
+  void edit(Edit change) {
+    final next = change(_shop);
+    if (next == _shop) return;
+    _shop = next;
+    notifyListeners();
+  }
+}
+
+class ShopController extends StatelessWidget {
   final ShopView builder;
   const ShopController({super.key, required this.builder});
 
   @override
-  State<ShopController> createState() => _ShopControllerState();
-}
-
-class _ShopControllerState extends State<ShopController> {
-  Shop shop = const Shop.empty();
-
-  void edit(Edit change) {
-    setState(() => shop = change(shop));
-  }
-
-  @override
-  Widget build(BuildContext context) => widget.builder(shop, edit);
+  Widget build(BuildContext context) => ChangeNotifierProvider(
+        create: (_) => MarketModel(),
+        child: Consumer<MarketModel>(
+          builder: (_, model, child) => builder(model.shop, model.edit),
+        ),
+      );
 }
