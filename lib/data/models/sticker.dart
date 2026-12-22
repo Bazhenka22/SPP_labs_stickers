@@ -1,29 +1,16 @@
 enum StickerType { all, toy, fauna, plant, berry, fruit, other }
 
 class Sticker {
-  int id;
-  String image;
-  String name;
-  double price;
-  int quantity;
-  bool isFavorite;
-  String description;
-  double score;
-  StickerType type;
-  int voter;
-  bool cart;
+  final int id;
+  final String name;
+  final String image;
+  final StickerType type;
+  final int price;
+  final double score;
+  final int votes;
 
-  Sticker(
-    this.id,
-    this.image,
-    this.name,
-    this.price,
-    this.quantity,
-    this.isFavorite,
-    this.description,
-    this.score,
-    this.type,
-    this.voter,
-    this.cart,
-  );
+  const Sticker(this.id, this.name, this.image, this.type, this.price,
+      this.score, this.votes);
 }
+
+String dollars(int amount) => '\$$amount.00';

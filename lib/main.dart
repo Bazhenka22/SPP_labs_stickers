@@ -1,22 +1,27 @@
 import 'package:flutter/material.dart';
 
-import 'ui/_ui.dart';
-import 'ui_kit/_ui_kit.dart';
+import 'states/controller.dart';
+import 'ui/screens/home_screen.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+void main() => runApp(const StickerApp());
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class StickerApp extends StatelessWidget {
+  const StickerApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Sunny Stickers',
-      theme: AppTheme.darkTheme,
-      home: const HomeScreen(),
-    );
+    return ShopController(builder: (shop, edit) {
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        title: 'SunStickers',
+        theme: ThemeData(colorSchemeSeed: Colors.teal),
+        darkTheme: ThemeData(
+          colorSchemeSeed: Colors.teal,
+          brightness: Brightness.dark,
+        ),
+        themeMode: shop.night ? ThemeMode.dark : ThemeMode.light,
+        home: HomeScreen(shop, edit),
+      );
+    });
   }
 }
