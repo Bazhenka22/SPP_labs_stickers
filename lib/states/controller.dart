@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-
+import 'package:flutter_mobx/flutter_mobx.dart';
+import 'package:mobx/mobx.dart';
 import 'sticker_state.dart';
 
 typedef ShopView = Widget Function(Shop shop, ValueChanged<Edit> edit);
@@ -13,12 +14,14 @@ class ShopController extends StatefulWidget {
 }
 
 class _ShopControllerState extends State<ShopController> {
-  Shop shop = const Shop.empty();
+  final data = Observable<Shop>(const Shop.empty());
 
   void edit(Edit change) {
-    setState(() => shop = change(shop));
+    runInAction(() => data.value = change(data.value));
   }
 
   @override
-  Widget build(BuildContext context) => widget.builder(shop, edit);
+  Widget build(BuildContext context) => Observer(
+        builder: (_) => widget.builder(data.value, edit),
+      );
 }
